@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог товаров</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Каталог товаров</h1>
+
+    <!-- Панель управления: поиск, фильтр, сортировка -->
+    <section class="controls">
+      <div class="control">
+        <label for="searchInput">Поиск по названию</label>
+        <input id="searchInput" type="search"
+               placeholder="Например: ноутбук" autocomplete="off">
+      </div>
+
+      <div class="control">
+        <label for="categorySelect">Категория</label>
+        <!-- Опции подставляются из data.js через ui.js -->
+        <select id="categorySelect">
+          <option value="all">Все</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <label for="sortSelect">Сортировка по цене</label>
+        <select id="sortSelect">
+          <option value="none">Без сортировки</option>
+          <option value="asc">По возрастанию</option>
+          <option value="desc">По убыванию</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Сетка карточек-->
+    <section id="grid" class="grid"></section>
+
+    <!-- Сообщение, если ничего не найдено -->
+    <p id="empty" class="empty" hidden>Товары не найдены</p>
+  </main>
+
+  <!-- type="module" обязателен для import/export -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
